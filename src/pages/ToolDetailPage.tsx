@@ -9,6 +9,7 @@ import { CATEGORY_MAP } from '../data/siteConfig';
 import { TOOL_BY_SLUG, type ToolDefinition } from '../data/toolsData';
 import { ARTICLE_BY_SLUG } from '../data/articlesData';
 import { useBookmarks } from '../hooks/useBookmarks';
+import { Adsterra300x250, Adsterra320x50 } from '../components/ads';
 import {
   RecipeIngredientCalculator,
   RecipeServingSizeConverter,
@@ -214,6 +215,9 @@ export function ToolDetailPage({ tool }: { tool: ToolDefinition }) {
           </section>
         </div>
 
+        {/* Adsterra 320x50 Banner between instructions/examples and SEO guide content */}
+        <Adsterra320x50 slotId={`tool-mid-${tool.slug}`} />
+
         {/* 5. Detailed SEO Content Section */}
         <section className="rounded-3xl bg-white dark:bg-[#2C1C12] border border-amber-200/75 dark:border-amber-900/45 p-6 sm:p-8 space-y-6">
           {tool.seoSections.map((sec) => (
@@ -252,6 +256,9 @@ export function ToolDetailPage({ tool }: { tool: ToolDefinition }) {
           </h2>
           <FaqAccordion faqs={tool.faqs} />
         </section>
+
+        {/* Adsterra 300x250 Display Banner before Related Tools */}
+        <Adsterra300x250 slotId={`tool-related-${tool.slug}`} />
 
         {/* 7. Related Tools Grid */}
         {relatedTools.length > 0 && (

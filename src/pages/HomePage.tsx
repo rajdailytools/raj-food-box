@@ -18,6 +18,7 @@ import { CATEGORIES, SITE_CONFIG } from '../data/siteConfig';
 import { TOOLS } from '../data/toolsData';
 import { ARTICLES } from '../data/articlesData';
 import { useBookmarks } from '../hooks/useBookmarks';
+import { Adsterra300x250, Adsterra320x50 } from '../components/ads';
 
 const HOME_FAQS: FaqItem[] = [
   {
@@ -222,6 +223,9 @@ export function HomePage() {
           </div>
         </section>
 
+        {/* Adsterra 300x250 Display Banner between Popular Tools and Categories */}
+        <Adsterra300x250 slotId="home-mid-300x250" />
+
         {/* 4. TOOL CATEGORIES (All 8 Categories) */}
         <section aria-labelledby="categories-heading">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
@@ -409,6 +413,9 @@ export function HomePage() {
           </div>
         </section>
 
+        {/* Adsterra 320x50 Banner between major homepage sections */}
+        <Adsterra320x50 slotId="home-between-sections-320x50" />
+
         {/* 8. FOOD & COOKING INFORMATION + FEATURED GUIDES */}
         <section aria-labelledby="guides-heading">
           <div className="rounded-3xl bg-white dark:bg-[#2C1C12] border border-amber-200/75 dark:border-amber-900/45 p-7 sm:p-10 mb-8">
@@ -472,6 +479,9 @@ export function HomePage() {
             ))}
           </div>
         </section>
+
+        {/* Adsterra 300x250 Banner before Homepage FAQs */}
+        <Adsterra300x250 slotId="home-pre-faq-300x250" />
 
         {/* 9. HOMEPAGE FAQS */}
         <section aria-labelledby="home-faqs-heading" className="max-w-4xl mx-auto">

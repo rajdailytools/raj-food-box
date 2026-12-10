@@ -5,6 +5,7 @@ import { RajFoodBoxLogo, ToolIcon } from './BrandAndIcons';
 import { CATEGORIES, SITE_CONFIG } from '../data/siteConfig';
 import { TOOLS } from '../data/toolsData';
 import { ARTICLES } from '../data/articlesData';
+import { Adsterra320x50, AdsterraSocialBar } from './ads';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -70,9 +71,18 @@ export function Layout({ children }: LayoutProps) {
   };
 
   const popularFooterTools = TOOLS.filter((t) => t.popular).slice(0, 6);
+  const hideBannerAds = [
+    '/contact',
+    '/privacy-policy',
+    '/terms-and-conditions',
+    '/disclaimer',
+    '/404',
+  ].includes(location.pathname);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFBEB] dark:bg-[#21150D] text-[#422006] dark:text-[#FEF3C7]">
+      {/* Global Adsterra Social Bar — loaded strictly once */}
+      <AdsterraSocialBar />
       {/* Exact RajToolBox Sticky Header Structure */}
       <header className="sticky top-0 z-40 h-16 bg-white/95 dark:bg-[#190F09]/95 backdrop-blur-md border-b border-amber-200/70 dark:border-amber-900/45">
         <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
@@ -234,11 +244,25 @@ export function Layout({ children }: LayoutProps) {
         </div>
       )}
 
+      {/* Mobile-friendly 320x50 Banner below header (non-sticky, content pages only) */}
+      {!hideBannerAds && (
+        <div className="w-full max-w-6xl mx-auto px-2 sm:px-6 pt-2">
+          <Adsterra320x50 slotId="header-below-320x50" className="my-2" />
+        </div>
+      )}
+
       {/* Main Content */}
       <main className="flex-1">{children}</main>
 
+      {/* Mobile-friendly 320x50 Banner above footer */}
+      {!hideBannerAds && (
+        <div className="w-full max-w-6xl mx-auto px-2 sm:px-6 mt-10">
+          <Adsterra320x50 slotId="footer-above-320x50" className="my-2" />
+        </div>
+      )}
+
       {/* Exact RajToolBox Footer Architecture */}
-      <footer className="bg-white dark:bg-[#190F09] border-t border-amber-200/75 dark:border-amber-900/45 mt-16">
+      <footer className="bg-white dark:bg-[#190F09] border-t border-amber-200/75 dark:border-amber-900/45 mt-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
             {/* Brand Column matching RajToolBox screenshot */}

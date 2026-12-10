@@ -10,6 +10,7 @@ import { TOOLS, TOOL_BY_SLUG, type ToolDefinition } from '../data/toolsData';
 import { ARTICLES, ARTICLE_BY_SLUG, type ArticleDefinition } from '../data/articlesData';
 import { useBookmarks } from '../hooks/useBookmarks';
 import { NotFoundPage } from './TrustPages';
+import { Adsterra300x250 } from '../components/ads';
 
 /* ============================================================
    ALL TOOLS DIRECTORY (/tools)
@@ -155,6 +156,8 @@ export function ToolsDirectoryPage() {
             ))}
           </div>
         )}
+
+        <Adsterra300x250 slotId="tools-directory-bottom" />
       </div>
     </>
   );
@@ -244,6 +247,8 @@ export function CategoriesPage() {
             );
           })}
         </div>
+
+        <Adsterra300x250 slotId="categories-index-bottom" />
       </div>
     </>
   );
@@ -306,6 +311,9 @@ export function CategoryDetailPage() {
             />
           ))}
         </div>
+
+        {/* Adsterra 300x250 Banner in category content area */}
+        <Adsterra300x250 slotId={`category-${category.slug}`} />
 
         {catArticles.length > 0 && (
           <section className="space-y-4">
@@ -449,6 +457,8 @@ export function ArticlesIndexPage() {
             </article>
           ))}
         </div>
+
+        <Adsterra300x250 slotId="articles-index-bottom" />
       </div>
     </>
   );
@@ -524,32 +534,41 @@ export function ArticleDetailPage() {
             </p>
           </header>
 
+          {/* 300x250 Banner after introductory content */}
+          <Adsterra300x250 slotId={`article-intro-${article.slug}`} />
+
           <div className="space-y-8">
-            {article.sections.map((sec) => (
-              <section key={sec.heading} className="space-y-3">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#422006] dark:text-amber-50">
-                  {sec.heading}
-                </h2>
-                {sec.subheading && (
-                  <h3 className="text-base font-bold text-[#EA580C]">{sec.subheading}</h3>
-                )}
-                {sec.paragraphs.map((p, idx) => (
-                  <p key={idx} className="text-sm sm:text-base text-[#6B4423] dark:text-amber-200/85 leading-relaxed">
-                    {p}
-                  </p>
-                ))}
-                {sec.exampleBox && (
-                  <div className="rounded-2xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/75 dark:bg-[#1B110B] p-4 sm:p-5">
-                    <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#EA580C]">
-                      <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
-                      <span>{sec.exampleBox.label}</span>
-                    </div>
-                    <p className="mt-2 font-mono text-xs sm:text-sm text-[#422006] dark:text-amber-100 leading-relaxed">
-                      {sec.exampleBox.detail}
+            {article.sections.map((sec, secIdx) => (
+              <React.Fragment key={sec.heading}>
+                <section className="space-y-3">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#422006] dark:text-amber-50">
+                    {sec.heading}
+                  </h2>
+                  {sec.subheading && (
+                    <h3 className="text-base font-bold text-[#EA580C]">{sec.subheading}</h3>
+                  )}
+                  {sec.paragraphs.map((p, idx) => (
+                    <p key={idx} className="text-sm sm:text-base text-[#6B4423] dark:text-amber-200/85 leading-relaxed">
+                      {p}
                     </p>
-                  </div>
+                  ))}
+                  {sec.exampleBox && (
+                    <div className="rounded-2xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/75 dark:bg-[#1B110B] p-4 sm:p-5">
+                      <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#EA580C]">
+                        <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
+                        <span>{sec.exampleBox.label}</span>
+                      </div>
+                      <p className="mt-2 font-mono text-xs sm:text-sm text-[#422006] dark:text-amber-100 leading-relaxed">
+                        {sec.exampleBox.detail}
+                      </p>
+                    </div>
+                  )}
+                </section>
+                {/* 300x250 Banner between major sections on longer articles */}
+                {article.sections.length >= 3 && secIdx === 1 && (
+                  <Adsterra300x250 slotId={`article-mid-${article.slug}`} />
                 )}
-              </section>
+              </React.Fragment>
             ))}
           </div>
         </article>
@@ -562,6 +581,11 @@ export function ArticleDetailPage() {
             </h2>
             <FaqAccordion faqs={article.faqs} />
           </section>
+        )}
+
+        {/* 300x250 Banner before related tools / related articles */}
+        {(relatedTools.length > 0 || relatedArticles.length > 0) && (
+          <Adsterra300x250 slotId={`article-related-${article.slug}`} />
         )}
 
         {/* Related Interactive Tools */}
