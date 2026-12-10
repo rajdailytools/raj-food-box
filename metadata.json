@@ -1,0 +1,6 @@
+{
+  "name": "RajFoodBox",
+  "description": "Free online cooking calculators, recipe tools, meal planners and kitchen utilities for everyday cooking by Raj Singh Sengar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
