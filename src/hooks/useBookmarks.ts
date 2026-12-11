@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
-const KEY = 'rajfoodbox-bookmarked-tools-v1';
+const STORAGE_KEY = 'rajmathbox-bookmarked-guides-v1';
 
 export function useBookmarks() {
   const [bookmarks, setBookmarks] = useState<string[]>(() => {
     try {
-      const raw = localStorage.getItem(KEY);
-      return raw ? JSON.parse(raw) : [];
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return [];
+      const parsed = JSON.parse(saved);
+      return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
     } catch {
       return [];
     }
@@ -14,19 +16,22 @@ export function useBookmarks() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(KEY, JSON.stringify(bookmarks));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bookmarks));
     } catch {
-      // ignore storage errors
+      // Ignore storage quota errors in restricted browsing contexts
     }
   }, [bookmarks]);
 
-  const toggleBookmark = (slug: string) => {
+  const toggleBookmark = useCallback((slug: string) => {
     setBookmarks((prev) =>
-      prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]
+      prev.includes(slug) ? prev.filter((item) => item !== slug) : [...prev, slug]
     );
-  };
+  }, []);
 
-  const isBookmarked = (slug: string) => bookmarks.includes(slug);
+  const isBookmarked = useCallback(
+    (slug: string) => bookmarks.includes(slug),
+    [bookmarks]
+  );
 
   return { bookmarks, toggleBookmark, isBookmarked };
 }

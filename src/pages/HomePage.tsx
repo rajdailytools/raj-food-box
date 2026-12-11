@@ -17,6 +17,7 @@ import { FaqAccordion } from '../components/FaqAccordion';
 import { CATEGORIES, SITE_CONFIG } from '../data/siteConfig';
 import { TOOLS } from '../data/toolsData';
 import { ARTICLES } from '../data/articlesData';
+import { DISCOVERY_CATEGORIES, RECIPES } from '../data/recipesData';
 import { useBookmarks } from '../hooks/useBookmarks';
 import { Adsterra300x250, Adsterra320x50 } from '../components/ads';
 
@@ -197,6 +198,93 @@ export function HomePage() {
               />
             ))}
           </div>
+        </section>
+
+        {/* SMART RECIPES & TRENDING FOOD DISCOVERY SYSTEM */}
+        <section aria-labelledby="smart-recipes-heading" className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#EA580C]">
+                New Interactive Feature
+              </p>
+              <h2
+                id="smart-recipes-heading"
+                className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#422006] dark:text-amber-50"
+              >
+                Smart Recipes &amp; Food Discovery
+              </h2>
+              <p className="text-sm text-[#6B4423] dark:text-amber-200/75 mt-1">
+                Step-by-step home recipes equipped with live serving calculators (1–100 people), unit converters,
+                shopping lists, Cooking Mode, and USDA nutrition estimates.
+              </p>
+            </div>
+            <Link
+              to="/recipes"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#EA580C] hover:underline whitespace-nowrap"
+            >
+              Explore Smart Recipes <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {RECIPES.map((recipe) => (
+            <article
+              key={recipe.id}
+              className="group rounded-3xl bg-white dark:bg-[#2C1C12] border border-amber-200/80 dark:border-amber-900/50 overflow-hidden shadow-xs hover:shadow-md hover:border-[#EA580C]/45 transition grid grid-cols-1 lg:grid-cols-12 items-stretch"
+            >
+              <Link
+                to={`/recipes/${recipe.slug}/`}
+                className="lg:col-span-5 block bg-amber-100 dark:bg-[#1B110B] min-h-[220px] overflow-hidden"
+              >
+                <img
+                  src={recipe.heroImage}
+                  alt={recipe.heroImageAlt}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                />
+              </Link>
+              <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-[#6B4423] dark:text-amber-300/75">
+                    <span className="text-[#EA580C] font-bold">{recipe.editorialLabel}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{recipe.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Published {recipe.publishedDate}</span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#422006] dark:text-amber-50 group-hover:text-[#EA580C] transition">
+                    <Link to={`/recipes/${recipe.slug}/`}>{recipe.title}</Link>
+                  </h3>
+                  <p className="text-sm text-[#6B4423] dark:text-amber-200/80 leading-relaxed">
+                    {recipe.shortIntro}
+                  </p>
+                  <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-[#422006] dark:text-amber-100">
+                    <span>Total {recipe.totalTimeMinutes} min</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{recipe.difficulty}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{recipe.dietaryType}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-[#16A34A]">Serving Scaler + Cooking Mode + Shopping List</span>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    to={`/recipes/${recipe.slug}/`}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold px-5 py-2.5 text-sm transition"
+                  >
+                    Open Butter Chicken Chalupa Recipe <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    to="/recipes"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-[#FFFBEB] dark:bg-[#21150D] hover:border-[#EA580C] text-[#422006] dark:text-amber-100 font-bold px-4 py-2.5 text-sm transition"
+                  >
+                    Browse Recipe Categories ({DISCOVERY_CATEGORIES.length})
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
         </section>
 
         {/* 3. POPULAR TOOLS */}

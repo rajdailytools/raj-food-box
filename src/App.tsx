@@ -18,6 +18,8 @@ import {
   DisclaimerPage,
   NotFoundPage,
 } from './pages/TrustPages';
+import { RecipesIndexPage } from './pages/RecipesIndexPage';
+import { RecipeDetailPage } from './pages/RecipeDetailPage';
 import { TOOLS } from './data/toolsData';
 
 export default function App() {
@@ -27,6 +29,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/tools" element={<ToolsDirectoryPage />} />
+          <Route path="/recipes" element={<RecipesIndexPage />} />
+          <Route path="/recipes/:slug" element={<RecipeDetailPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/category/:slug" element={<CategoryDetailPage />} />
           <Route path="/articles" element={<ArticlesIndexPage />} />

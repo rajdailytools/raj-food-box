@@ -1,35 +1,43 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { FaqItem } from './SeoHead';
 
-export function FaqAccordion({ faqs }: { faqs: FaqItem[] }) {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
+export function FaqAccordion({ items }: { items: FaqItem[] }) {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  if (!items.length) return null;
 
   return (
     <div className="space-y-3">
-      {faqs.map((faq, idx) => {
-        const isOpen = openIdx === idx;
+      {items.map((item, idx) => {
+        const isOpen = openIndex === idx;
         return (
           <div
-            key={faq.question}
-            className="rounded-2xl border border-amber-200/80 dark:border-amber-900/45 bg-white dark:bg-[#2C1C12] overflow-hidden"
+            key={item.question}
+            className="rounded-2xl border border-[#DFE5F2] dark:border-[#243055] bg-white dark:bg-[#121A33] overflow-hidden transition-colors"
           >
             <button
               type="button"
-              onClick={() => setOpenIdx(isOpen ? null : idx)}
+              onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-sm sm:text-base text-[#422006] dark:text-amber-50 hover:bg-amber-50/60 dark:hover:bg-[#352317] transition cursor-pointer"
+              className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[#F5F7FF]/70 dark:hover:bg-[#182344]/60 transition-colors cursor-pointer"
             >
-              <span>{faq.question}</span>
-              <ChevronDown
-                className={`w-5 h-5 text-[#EA580C] shrink-0 transition-transform duration-200 ${
-                  isOpen ? 'rotate-180' : ''
+              <span className="font-semibold text-[15px] sm:text-base text-[#18213B] dark:text-[#F1F5FF] leading-snug">
+                {item.question}
+              </span>
+              <span
+                className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                  isOpen
+                    ? 'bg-[#312E81] text-white dark:bg-[#2563EB] rotate-180'
+                    : 'bg-[#F5F7FF] dark:bg-[#1B2648] text-[#312E81] dark:text-[#9EB0D1]'
                 }`}
-              />
+              >
+                <ChevronDown className="w-4 h-4" />
+              </span>
             </button>
             {isOpen && (
-              <div className="px-5 pb-4 pt-1 text-sm text-[#6B4423] dark:text-amber-200/80 leading-relaxed border-t border-amber-100/80 dark:border-amber-900/35">
-                {faq.answer}
+              <div className="px-5 pb-5 pt-1 text-sm sm:text-[15px] text-[#64708A] dark:text-[#9EB0D1] leading-relaxed border-t border-[#DFE5F2]/60 dark:border-[#243055]/80">
+                {item.answer}
               </div>
             )}
           </div>

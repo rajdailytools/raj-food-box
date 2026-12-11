@@ -1,339 +1,379 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Mail, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
-import { SeoHead } from '../components/SeoHead';
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Mail,
+  Send,
+  ShieldCheck,
+} from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
-
-function LegalShell({
-  title,
-  seoTitle,
-  seoDescription,
-  canonicalPath,
-  children,
-}: {
-  title: string;
-  seoTitle: string;
-  seoDescription: string;
-  canonicalPath: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <>
-      <SeoHead
-        title={seoTitle}
-        description={seoDescription}
-        canonicalPath={canonicalPath}
-        breadcrumbs={[
-          { name: 'Home', url: '/' },
-          { name: title, url: canonicalPath },
-        ]}
-      />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-6 space-y-6">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-[#6B4423] dark:text-amber-300/75">
-          <Link to="/" className="hover:text-[#EA580C]">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-          <span className="font-semibold text-[#422006] dark:text-amber-50">{title}</span>
-        </nav>
-
-        <article className="rounded-3xl bg-white dark:bg-[#2C1C12] border border-amber-200/75 dark:border-amber-900/45 p-6 sm:p-10 shadow-xs space-y-6">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#422006] dark:text-amber-50">{title}</h1>
-          <div className="space-y-4 text-sm sm:text-base text-[#6B4423] dark:text-amber-200/85 leading-relaxed">
-            {children}
-          </div>
-        </article>
-      </div>
-    </>
-  );
-}
+import { SeoHead } from '../components/SeoHead';
 
 export function AboutPage() {
   return (
-    <LegalShell
-      title="About Us"
-      seoTitle="About RajFoodBox – Founded by Raj Singh Sengar | RajToolBox Network"
-      seoDescription="Learn about RajFoodBox, our mission to simplify everyday cooking calculations and meal planning, and founder Raj Singh Sengar of the RajToolBox Network."
-      canonicalPath="/about"
-    >
-      <p>
-        <strong>{SITE_CONFIG.brandName}</strong> ({SITE_CONFIG.domain.replace('https://', '')}) is a dedicated food,
-        cooking, baking, and meal-planning utility platform built to make everyday kitchen math faster, clearer, and
-        more reliable.
-      </p>
-      <p>
-        Founded by <strong>{SITE_CONFIG.owner}</strong> as part of the <strong>{SITE_CONFIG.network}</strong>,
-        RajFoodBox follows the same core philosophy as RajToolBox: every tool should load instantly, remain 100% free
-        without mandatory signups, respect your privacy by running directly in your browser, and rely on honest,
-        accurate data.
-      </p>
-      <h2 className="text-xl font-extrabold text-[#422006] dark:text-amber-50 pt-2">What We Build</h2>
-      <ul className="list-disc pl-5 space-y-2">
-        <li>
-          <strong>18 Functional Kitchen Utilities:</strong> From ingredient-specific Cups to Grams converters and
-          baker’s percentage calculators to recipe cost sheets, daily/weekly meal planners, grocery checklist
-          generators, USDA-referenced nutrition estimators, and multi-dish kitchen timers.
-        </li>
-        <li>
-          <strong>30 Practical Cooking Guides:</strong> Clear, jargon-free articles answering everyday cooking
-          measurement, portioning, storage, and budgeting questions.
-        </li>
-      </ul>
-      <div className="rounded-2xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/70 dark:bg-[#1B110B] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 font-bold text-[#422006] dark:text-amber-50">
-            <ShieldCheck className="w-5 h-5 text-[#16A34A]" /> Founder &amp; Publisher
-          </div>
-          <p className="text-sm">
-            {SITE_CONFIG.owner} · {SITE_CONFIG.network}
+    <>
+      <SeoHead
+        title={`About Us | ${SITE_CONFIG.brandName}`}
+        description={`Learn about ${SITE_CONFIG.brandName}, founded by ${SITE_CONFIG.owner} as part of the ${SITE_CONFIG.network}, dedicated to clear mathematics tool guides and tutorials.`}
+        canonicalPath="/about"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'About Us', url: '/about' },
+        ]}
+      />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+        <header className="rounded-3xl border border-[#DFE5F2] dark:border-[#243055] bg-white dark:bg-[#121A33] p-7 sm:p-10 shadow-sm">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]">
+            {SITE_CONFIG.network}
           </p>
-        </div>
-        <Link
-          to="/tools"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold px-5 py-2.5 text-sm transition whitespace-nowrap"
-        >
-          Explore All 18 Tools <ArrowRight className="w-4 h-4" />
-        </Link>
+          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#18213B] dark:text-[#F1F5FF]">
+            About {SITE_CONFIG.brandName}
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-[#64708A] dark:text-[#9EB0D1] leading-relaxed">
+            {SITE_CONFIG.description}
+          </p>
+        </header>
+
+        <section className="rounded-2xl border border-[#DFE5F2] dark:border-[#243055] bg-white dark:bg-[#121A33] p-7 sm:p-8 shadow-sm space-y-4 text-[15px] sm:text-base text-[#64708A] dark:text-[#9EB0D1] leading-relaxed">
+          <h2 className="text-xl font-bold text-[#18213B] dark:text-[#F1F5FF]">Our Educational Mission</h2>
+          <p>
+            Online mathematics calculators are fast, but getting the right answer still depends on understanding how to
+            format inputs, choose the proper formula, and interpret the output. <strong className="text-[#18213B] dark:text-[#F1F5FF]">{SITE_CONFIG.brandName}</strong>{' '}
+            was created as a focused, distraction-free guides and tutorials platform that teaches the reasoning behind
+            every calculation.
+          </p>
+          <p>
+            Unlike tool directories that mix calculators with minimal explanations, {SITE_CONFIG.brandName} is built
+            exclusively for step-by-step tool guides, input field walkthroughs, worked examples, mathematical formulas,
+            and structured study articles across 20 mathematics guide categories and 14 educational subject areas.
+          </p>
+        </section>
+
+        <section className="rounded-2xl border border-[#DFE5F2] dark:border-[#243055] bg-white dark:bg-[#121A33] p-7 sm:p-8 shadow-sm space-y-4">
+          <h2 className="text-xl font-bold text-[#18213B] dark:text-[#F1F5FF] flex items-center gap-2.5">
+            <ShieldCheck className="w-5 h-5 text-[#EAB308]" />
+            Founder &amp; Editorial Standards
+          </h2>
+          <p className="text-[15px] sm:text-base text-[#64708A] dark:text-[#9EB0D1] leading-relaxed">
+            <strong className="text-[#18213B] dark:text-[#F1F5FF]">{SITE_CONFIG.brandName}</strong> is founded and
+            maintained by <strong className="text-[#18213B] dark:text-[#F1F5FF]">{SITE_CONFIG.owner}</strong> under the{' '}
+            <strong className="text-[#18213B] dark:text-[#F1F5FF]">{SITE_CONFIG.network}</strong>. Every published guide
+            is reviewed for mathematical accuracy, plain-English clarity, and transparent educational sourcing before
+            moving from draft to live publication.
+          </p>
+          <ul className="pt-2 space-y-2.5 text-sm sm:text-[15px] text-[#18213B] dark:text-[#F1F5FF]">
+            {[
+              'Step-by-step instructions written for students, teachers, and self-learners.',
+              'Verified mathematical formulas with clear symbol definitions and units.',
+              'Honest editorial status — unpublished topics remain clearly labeled as draft.',
+              'Free, accessible educational reading in both light and dark modes.',
+            ].map((point) => (
+              <li key={point} className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] shrink-0 mt-1" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
-    </LegalShell>
+    </>
   );
 }
 
 export function ContactPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('Tool Suggestion');
+  const [topic, setTopic] = useState('Guide Suggestion');
   const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || message.trim().length < 10) {
-      setError('Please enter your name, a valid email address, and a message of at least 10 characters.');
-      return;
-    }
-    setError('');
+    if (!name.trim() || !email.trim() || !message.trim()) return;
     setSubmitted(true);
   };
 
   return (
-    <LegalShell
-      title="Contact Us"
-      seoTitle="Contact RajFoodBox – Feedback, Corrections & Suggestions"
-      seoDescription="Get in touch with Raj Singh Sengar and the RajFoodBox team for cooking tool suggestions, ingredient density additions, or website feedback."
-      canonicalPath="/contact"
-    >
-      <p>
-        Have a suggestion for a new cooking calculator, noticed a density or conversion question, or want to reach
-        founder <strong>{SITE_CONFIG.owner}</strong>? Send a message below or email us directly.
-      </p>
+    <>
+      <SeoHead
+        title={`Contact Us | ${SITE_CONFIG.brandName}`}
+        description={`Get in touch with ${SITE_CONFIG.brandName} and founder ${SITE_CONFIG.owner} for guide requests, mathematical corrections, or educational feedback.`}
+        canonicalPath="/contact"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Contact Us', url: '/contact' },
+        ]}
+      />
 
-      <div className="rounded-2xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/70 dark:bg-[#1B110B] p-4 flex items-center gap-3">
-        <Mail className="w-5 h-5 text-[#EA580C] shrink-0" />
-        <div className="text-sm">
-          Direct Email:{' '}
-          <a href={`mailto:${SITE_CONFIG.email}`} className="font-bold text-[#EA580C] underline">
-            {SITE_CONFIG.email}
-          </a>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <header className="mb-8">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]">
+            Get in Touch
+          </p>
+          <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#18213B] dark:text-[#F1F5FF]">
+            Contact {SITE_CONFIG.brandName}
+          </h1>
+          <p className="mt-2.5 text-base text-[#64708A] dark:text-[#9EB0D1] max-w-2xl">
+            Have a mathematics tool guide request, formula correction, or question for {SITE_CONFIG.owner}? Reach out
+            directly by email or prepare a message below.
+          </p>
+        </header>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div className="md:col-span-5 rounded-2xl border border-[#DFE5F2] dark:border-[#243055] bg-white dark:bg-[#121A33] p-6 shadow-sm space-y-5 h-fit">
+            <h2 className="text-lg font-bold text-[#18213B] dark:text-[#F1F5FF]">Direct Contact</h2>
+            <div className="space-y-3 text-sm text-[#64708A] dark:text-[#9EB0D1]">
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="flex items-center gap-2.5 font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:underline break-all"
+              >
+                <Mail className="w-4 h-4 shrink-0" />
+                {SITE_CONFIG.email}
+              </a>
+              <p>
+                <strong className="text-[#18213B] dark:text-[#F1F5FF]">Founder:</strong> {SITE_CONFIG.owner}
+              </p>
+              <p>
+                <strong className="text-[#18213B] dark:text-[#F1F5FF]">Network:</strong> {SITE_CONFIG.network}
+              </p>
+              <p>
+                <strong className="text-[#18213B] dark:text-[#F1F5FF]">Website:</strong> {SITE_CONFIG.domain}
+              </p>
+            </div>
+          </div>
+
+          <div className="md:col-span-7 rounded-2xl border border-[#DFE5F2] dark:border-[#243055] bg-white dark:bg-[#121A33] p-6 sm:p-7 shadow-sm">
+            {submitted ? (
+              <div className="py-6 text-center space-y-4">
+                <CheckCircle2 className="w-10 h-10 text-[#2563EB] dark:text-[#60A5FA] mx-auto" />
+                <h2 className="text-xl font-bold text-[#18213B] dark:text-[#F1F5FF]">Message Ready to Send</h2>
+                <p className="text-sm text-[#64708A] dark:text-[#9EB0D1] max-w-md mx-auto">
+                  Thank you, {name}. Because {SITE_CONFIG.brandName} is a privacy-friendly static guide site, click
+                  below to open your email app with your message pre-filled for {SITE_CONFIG.email}.
+                </p>
+                <div className="flex flex-wrap justify-center gap-3 pt-2">
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
+                      `[RajMathBox.info] ${topic} from ${name}`
+                    )}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#312E81] hover:bg-[#2563EB] text-white text-sm font-bold px-5 py-2.5 transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                    Send via Email App
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setMessage('');
+                    }}
+                    className="rounded-xl border border-[#DFE5F2] dark:border-[#243055] px-4 py-2.5 text-sm font-semibold text-[#18213B] dark:text-[#F1F5FF] cursor-pointer"
+                  >
+                    Edit Message
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#64708A] dark:text-[#9EB0D1] mb-1.5">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter your name"
+                    className="w-full rounded-xl border border-[#DFE5F2] dark:border-[#243055] bg-[#F5F7FF] dark:bg-[#0B1020] px-4 py-2.5 text-sm text-[#18213B] dark:text-[#F1F5FF] focus:border-[#2563EB] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#64708A] dark:text-[#9EB0D1] mb-1.5">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full rounded-xl border border-[#DFE5F2] dark:border-[#243055] bg-[#F5F7FF] dark:bg-[#0B1020] px-4 py-2.5 text-sm text-[#18213B] dark:text-[#F1F5FF] focus:border-[#2563EB] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#64708A] dark:text-[#9EB0D1] mb-1.5">
+                    Subject
+                  </label>
+                  <select
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value)}
+                    className="w-full rounded-xl border border-[#DFE5F2] dark:border-[#243055] bg-[#F5F7FF] dark:bg-[#0B1020] px-4 py-2.5 text-sm text-[#18213B] dark:text-[#F1F5FF] focus:border-[#2563EB] focus:outline-none"
+                  >
+                    <option value="Guide Suggestion">Request a Mathematics Guide</option>
+                    <option value="Correction">Report a Formula or Typo Correction</option>
+                    <option value="General Inquiry">General Educational Inquiry</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#64708A] dark:text-[#9EB0D1] mb-1.5">
+                    Message
+                  </label>
+                  <textarea
+                    required
+                    rows={4}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Share your question, topic request, or feedback..."
+                    className="w-full rounded-xl border border-[#DFE5F2] dark:border-[#243055] bg-[#F5F7FF] dark:bg-[#0B1020] px-4 py-2.5 text-sm text-[#18213B] dark:text-[#F1F5FF] focus:border-[#2563EB] focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#312E81] hover:bg-[#2563EB] text-white font-bold text-sm px-6 py-3 transition-colors cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                  Prepare Email Message
+                </button>
+              </form>
+            )}
+          </div>
         </div>
       </div>
-
-      {submitted ? (
-        <div className="rounded-2xl border border-emerald-300 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/30 p-6 space-y-2">
-          <div className="flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-300">
-            <CheckCircle2 className="w-5 h-5" /> Message Prepared Successfully
-          </div>
-          <p className="text-sm text-emerald-900 dark:text-emerald-200">
-            Thank you, {name}! Your feedback regarding &ldquo;{subject}&rdquo; has been validated. Since RajFoodBox is a
-            privacy-first client-side site with no tracking backend, you can also send this directly via your email
-            client to{' '}
-            <a
-              href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(`[RajFoodBox] ${subject}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`}
-              className="underline font-bold"
-            >
-              {SITE_CONFIG.email}
-            </a>
-            .
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setSubmitted(false);
-              setName('');
-              setEmail('');
-              setMessage('');
-            }}
-            className="mt-2 rounded-xl border border-emerald-300 px-4 py-2 text-xs font-bold text-emerald-900 dark:text-emerald-200 cursor-pointer"
-          >
-            Send Another Message
-          </button>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="space-y-4 pt-2" noValidate>
-          {error && (
-            <div className="rounded-xl border border-red-300 bg-red-50 dark:bg-red-950/30 p-3 text-sm text-red-700 dark:text-red-300">
-              {error}
-            </div>
-          )}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold mb-1.5">Your Name</label>
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                placeholder="Jane Doe"
-                className="w-full rounded-xl border border-amber-200 dark:border-amber-900/50 bg-white dark:bg-[#1B110B] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C]/40"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold mb-1.5">Email Address</label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder="you@example.com"
-                className="w-full rounded-xl border border-amber-200 dark:border-amber-900/50 bg-white dark:bg-[#1B110B] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C]/40"
-              />
-            </div>
-          </div>
-          <div>
-            <label className="block text-xs font-semibold mb-1.5">Topic</label>
-            <select
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              className="w-full rounded-xl border border-amber-200 dark:border-amber-900/50 bg-white dark:bg-[#1B110B] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C]/40"
-            >
-              <option>Tool Suggestion</option>
-              <option>Ingredient Density / Data Feedback</option>
-              <option>Bug Report</option>
-              <option>General Inquiry</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-semibold mb-1.5">Message</label>
-            <textarea
-              rows={5}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              required
-              placeholder="Write your feedback or question..."
-              className="w-full rounded-xl border border-amber-200 dark:border-amber-900/50 bg-white dark:bg-[#1B110B] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C]/40"
-            />
-          </div>
-          <button
-            type="submit"
-            className="rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold px-6 py-3 text-sm transition cursor-pointer"
-          >
-            Validate &amp; Submit Message
-          </button>
-        </form>
-      )}
-    </LegalShell>
+    </>
   );
 }
 
 export function PrivacyPolicyPage() {
   return (
-    <LegalShell
-      title="Privacy Policy"
-      seoTitle="Privacy Policy | RajFoodBox"
-      seoDescription="Read the RajFoodBox Privacy Policy explaining how our client-side cooking calculators process data locally without collecting unnecessary personal information."
-      canonicalPath="/privacy-policy"
-    >
-      <p>
-        <strong>Effective Date:</strong> December 2026 · <strong>Owner:</strong> {SITE_CONFIG.owner} (
-        {SITE_CONFIG.network})
-      </p>
-      <h2 className="text-xl font-extrabold text-[#422006] dark:text-amber-50 pt-2">1. Local-First Processing</h2>
-      <p>
-        All 18 cooking calculators, recipe scalers, meal planners, grocery list generators, and timers on{' '}
-        {SITE_CONFIG.domain} run directly inside your web browser. Recipes, ingredient prices, meal schedules, and
-        grocery lists are never transmitted to or stored on external RajFoodBox servers.
-      </p>
-      <h2 className="text-xl font-extrabold text-[#422006] dark:text-amber-50 pt-2">2. Browser Local Storage</h2>
-      <p>
-        To keep your Daily Meal Plan, Weekly Meal Plan, Grocery List, bookmarked tools, and light/dark theme preference
-        available when you revisit, RajFoodBox stores those settings solely in your device’s browser{' '}
-        <code className="font-mono text-xs">localStorage</code>. You can clear this data at any time via your browser
-        settings or the Reset buttons inside each tool.
-      </p>
-      <h2 className="text-xl font-extrabold text-[#422006] dark:text-amber-50 pt-2">3. Contact</h2>
-      <p>
-        For privacy questions, contact {SITE_CONFIG.owner} at{' '}
-        <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#EA580C] underline font-semibold">
-          {SITE_CONFIG.email}
-        </a>
-        .
-      </p>
-    </LegalShell>
+    <>
+      <SeoHead
+        title={`Privacy Policy | ${SITE_CONFIG.brandName}`}
+        description={`Privacy policy explaining how ${SITE_CONFIG.brandName} handles local preferences and protects visitor privacy.`}
+        canonicalPath="/privacy-policy"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Privacy Policy', url: '/privacy-policy' },
+        ]}
+      />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <article className="rounded-3xl border border-[#DFE5F2] dark:border-[#243055] bg-white dark:bg-[#121A33] p-7 sm:p-10 shadow-sm space-y-6 text-sm sm:text-base text-[#64708A] dark:text-[#9EB0D1] leading-relaxed">
+          <h1 className="text-3xl font-extrabold text-[#18213B] dark:text-[#F1F5FF]">Privacy Policy</h1>
+          <p>
+            <strong className="text-[#18213B] dark:text-[#F1F5FF]">{SITE_CONFIG.brandName}</strong> ({SITE_CONFIG.domain})
+            is an educational mathematics guides website operated by {SITE_CONFIG.owner} under the {SITE_CONFIG.network}.
+            We respect your privacy and keep data collection to a minimum.
+          </p>
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-[#18213B] dark:text-[#F1F5FF]">1. Local Browser Preferences</h2>
+            <p>
+              We use browser <code className="font-mono text-xs">localStorage</code> solely to remember your light/dark
+              theme selection and any published guides you choose to bookmark on your device. This data remains locally
+              in your browser and is not transmitted to our servers.
+            </p>
+          </section>
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-[#18213B] dark:text-[#F1F5FF]">2. Voluntary Contact Messages</h2>
+            <p>
+              If you email us at{' '}
+              <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#2563EB] dark:text-[#60A5FA] underline">
+                {SITE_CONFIG.email}
+              </a>
+              , your contact details are used solely to respond to your inquiry or review your guide suggestion.
+            </p>
+          </section>
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-[#18213B] dark:text-[#F1F5FF]">3. External Links</h2>
+            <p>
+              When a published guide links to an external mathematics tool or educational resource, that external
+              website operates under its own privacy policy. We encourage reviewing third-party privacy policies when
+              visiting external sites.
+            </p>
+          </section>
+        </article>
+      </div>
+    </>
   );
 }
 
 export function TermsPage() {
   return (
-    <LegalShell
-      title="Terms and Conditions"
-      seoTitle="Terms and Conditions | RajFoodBox"
-      seoDescription="Terms and Conditions governing use of RajFoodBox online cooking calculators, guides, and kitchen tools."
-      canonicalPath="/terms-and-conditions"
-    >
-      <p>
-        By accessing <strong>{SITE_CONFIG.brandName}</strong> ({SITE_CONFIG.domain}), operated by{' '}
-        <strong>{SITE_CONFIG.owner}</strong> ({SITE_CONFIG.network}), you agree to these Terms and Conditions.
-      </p>
-      <h2 className="text-xl font-extrabold text-[#422006] dark:text-amber-50 pt-2">1. Free Utility Access</h2>
-      <p>
-        All calculators, converters, planners, timers, and cooking guides on RajFoodBox are provided free of charge for
-        personal, educational, and culinary planning use.
-      </p>
-      <h2 className="text-xl font-extrabold text-[#422006] dark:text-amber-50 pt-2">2. Accuracy &amp; Practical Judgement</h2>
-      <p>
-        While we use standard mathematical formulas and verified culinary references, real-world cooking depends on
-        ingredient brands, equipment calibration, and preparation habits. Users remain responsible for verifying food
-        safety temperatures, allergens, and commercial pricing calculations.
-      </p>
-      <h2 className="text-xl font-extrabold text-[#422006] dark:text-amber-50 pt-2">3. Intellectual Property</h2>
-      <p>
-        Original articles, interface layouts, and brand assets on RajFoodBox belong to {SITE_CONFIG.owner} /{' '}
-        {SITE_CONFIG.network}. You may freely copy or export your own calculated recipes, meal plans, and grocery lists.
-      </p>
-    </LegalShell>
+    <>
+      <SeoHead
+        title={`Terms & Conditions | ${SITE_CONFIG.brandName}`}
+        description={`Terms and conditions governing use of educational guides, tutorials, and articles on ${SITE_CONFIG.brandName}.`}
+        canonicalPath="/terms-and-conditions"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Terms & Conditions', url: '/terms-and-conditions' },
+        ]}
+      />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <article className="rounded-3xl border border-[#DFE5F2] dark:border-[#243055] bg-white dark:bg-[#121A33] p-7 sm:p-10 shadow-sm space-y-6 text-sm sm:text-base text-[#64708A] dark:text-[#9EB0D1] leading-relaxed">
+          <h1 className="text-3xl font-extrabold text-[#18213B] dark:text-[#F1F5FF]">Terms &amp; Conditions</h1>
+          <p>
+            By accessing <strong className="text-[#18213B] dark:text-[#F1F5FF]">{SITE_CONFIG.brandName}</strong>, you
+            agree to use the guides, formulas, examples, and educational articles on this website responsibly for
+            personal learning, teaching, or reference purposes.
+          </p>
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-[#18213B] dark:text-[#F1F5FF]">1. Intellectual Property</h2>
+            <p>
+              All original written guides, structured tutorials, diagrams, and branding published on{' '}
+              {SITE_CONFIG.brandName} belong to {SITE_CONFIG.owner} ({SITE_CONFIG.network}) unless otherwise credited.
+              You may share links to pages freely, but you may not republish full guides verbatim without written
+              permission.
+            </p>
+          </section>
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-[#18213B] dark:text-[#F1F5FF]">2. Accuracy &amp; Updates</h2>
+            <p>
+              We strive to keep all mathematical formulas, worked examples, and tool usage tutorials accurate and clear.
+              Content may be updated, expanded, or corrected at any time without prior notice.
+            </p>
+          </section>
+        </article>
+      </div>
+    </>
   );
 }
 
 export function DisclaimerPage() {
   return (
-    <LegalShell
-      title="Disclaimer"
-      seoTitle="Culinary, Nutrition & Cooking Time Disclaimer | RajFoodBox"
-      seoDescription="Important disclaimer covering approximate cooking times, ingredient density conversions, portion estimates, and reference nutrition calculations on RajFoodBox."
-      canonicalPath="/disclaimer"
-    >
-      <p>
-        The tools and articles on <strong>{SITE_CONFIG.brandName}</strong> (founded by {SITE_CONFIG.owner},{' '}
-        {SITE_CONFIG.network}) are intended strictly for general culinary convenience and educational reference.
-      </p>
-      <h2 className="text-xl font-extrabold text-[#422006] dark:text-amber-50 pt-2">Nutrition &amp; Dietary Estimates</h2>
-      <p>
-        Values shown in the Recipe Nutrition Calculator are estimates calculated from standard per-100g reference
-        averages (USDA FoodData Central). They are not medical advice, clinical nutrition prescriptions, or allergen
-        guarantees. Consult a licensed healthcare provider or registered dietitian for therapeutic diets.
-      </p>
-      <h2 className="text-xl font-extrabold text-[#422006] dark:text-amber-50 pt-2">Cooking Times &amp; Food Safety</h2>
-      <p>
-        Cooking Time Calculator outputs are approximate planning ranges. Actual cook time varies with food thickness,
-        starting temperature, cookware, and appliance power. Always confirm meat, poultry, and seafood reach safe
-        internal temperatures using a calibrated food thermometer.
-      </p>
-      <h2 className="text-xl font-extrabold text-[#422006] dark:text-amber-50 pt-2">Ingredient Density &amp; Portions</h2>
-      <p>
-        Cups-to-grams and grams-to-cups results reflect typical culinary densities and may vary by brand grind,
-        moisture, and packing technique. Food Portion Calculator defaults are configurable hospitality planning figures
-        rather than universal dietary recommendations.
-      </p>
-    </LegalShell>
+    <>
+      <SeoHead
+        title={`Educational Disclaimer | ${SITE_CONFIG.brandName}`}
+        description={`Educational disclaimer for ${SITE_CONFIG.brandName}: guides, formulas, and tutorials are provided for educational and informational purposes only.`}
+        canonicalPath="/disclaimer"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Disclaimer', url: '/disclaimer' },
+        ]}
+      />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <article className="rounded-3xl border border-[#DFE5F2] dark:border-[#243055] bg-white dark:bg-[#121A33] p-7 sm:p-10 shadow-sm space-y-6 text-sm sm:text-base text-[#64708A] dark:text-[#9EB0D1] leading-relaxed">
+          <h1 className="text-3xl font-extrabold text-[#18213B] dark:text-[#F1F5FF]">Educational Disclaimer</h1>
+          <p>
+            All mathematics tool guides, formula explanations, worked examples, and learning articles published on{' '}
+            <strong className="text-[#18213B] dark:text-[#F1F5FF]">{SITE_CONFIG.brandName}</strong> are provided
+            strictly for <strong className="text-[#18213B] dark:text-[#F1F5FF]">educational and informational purposes only</strong>.
+          </p>
+          <p>
+            While we take great care to verify every mathematical formula and step-by-step solution, {SITE_CONFIG.brandName}{' '}
+            makes no warranties regarding completeness or suitability for high-stakes financial, engineering, legal, or
+            medical decisions. Always double-check critical calculations independently or consult a qualified subject
+            specialist.
+          </p>
+          <p>
+            {SITE_CONFIG.brandName} is an independent educational guides resource within the {SITE_CONFIG.network} and
+            does not provide interactive financial or scientific calculation tools directly on this domain.
+          </p>
+        </article>
+      </div>
+    </>
   );
 }
 
@@ -341,28 +381,37 @@ export function NotFoundPage() {
   return (
     <>
       <SeoHead
-        title="Page Not Found (404) | RajFoodBox"
-        description="The page you requested could not be found on RajFoodBox. Explore our 18 free cooking tools and 30 kitchen guides."
+        title={`Page Not Found | ${SITE_CONFIG.brandName}`}
+        description="The requested mathematics guide or page could not be found on RajMathBox.info."
         canonicalPath="/404"
+        noindex={true}
       />
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-20 text-center space-y-5">
-        <div className="text-6xl font-extrabold font-mono text-[#EA580C]">404</div>
-        <h1 className="text-3xl font-extrabold text-[#422006] dark:text-amber-50">Page Not Found</h1>
-        <p className="text-sm sm:text-base text-[#6B4423] dark:text-amber-200/80">
-          We couldn’t find that kitchen page. Jump back to the homepage or browse all 18 free cooking tools.
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
+        <div className="w-16 h-16 rounded-2xl bg-[#312E81]/[0.08] dark:bg-[#2563EB]/15 text-[#312E81] dark:text-[#60A5FA] flex items-center justify-center mx-auto mb-6">
+          <BookOpen className="w-8 h-8" />
+        </div>
+        <p className="text-xs font-extrabold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]">
+          404 • Guide Not Found
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#18213B] dark:text-[#F1F5FF]">
+          This page is unavailable or not yet published
+        </h1>
+        <p className="mt-3 text-base text-[#64708A] dark:text-[#9EB0D1] leading-relaxed">
+          The guide URL you opened either does not exist or is still in draft review awaiting author-verified content.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/"
-            className="rounded-2xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold px-6 py-3 text-sm transition"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#312E81] hover:bg-[#2563EB] text-white font-bold text-sm px-6 py-3 transition-colors"
           >
-            Go to Homepage
+            Back to Homepage
+            <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
-            to="/tools"
-            className="rounded-2xl border border-amber-200 dark:border-amber-900/60 bg-white dark:bg-[#2C1C12] text-[#422006] dark:text-amber-100 font-bold px-6 py-3 text-sm transition"
+            to="/categories"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#DFE5F2] dark:border-[#243055] bg-white dark:bg-[#121A33] hover:border-[#2563EB] text-[#18213B] dark:text-[#F1F5FF] font-bold text-sm px-6 py-3 transition-colors"
           >
-            Browse All 18 Tools
+            Browse 20 Categories
           </Link>
         </div>
       </div>

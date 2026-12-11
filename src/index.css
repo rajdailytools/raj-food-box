@@ -4,12 +4,15 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --color-brand-primary: #EA580C;
-  --color-brand-secondary: #D97706;
-  --color-brand-green: #16A34A;
-  --color-canvas-light: #FFFBEB;
-  --color-canvas-dark: #21150D;
-  --color-ink-light: #422006;
+  --color-math-indigo: #312E81;
+  --color-math-blue: #2563EB;
+  --color-math-gold: #EAB308;
+  --color-math-violet: #7C3AED;
+  --color-math-light-bg: #F5F7FF;
+  --color-math-dark-bg: #0B1020;
+  --color-math-ink: #18213B;
+  --color-math-muted: #64708A;
+  --color-math-border: #DFE5F2;
 }
 
 @layer base {
@@ -27,7 +30,6 @@
   }
 }
 
-/* Custom scrollbar subtle styling */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -38,12 +40,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(217, 119, 6, 0.25);
+  background: rgba(49, 46, 129, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(234, 88, 12, 0.45);
+  background: rgba(37, 99, 235, 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {

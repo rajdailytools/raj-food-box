@@ -5,6 +5,7 @@ import { RajFoodBoxLogo, ToolIcon } from './BrandAndIcons';
 import { CATEGORIES, SITE_CONFIG } from '../data/siteConfig';
 import { TOOLS } from '../data/toolsData';
 import { ARTICLES } from '../data/articlesData';
+import { RECIPES } from '../data/recipesData';
 import { Adsterra320x50, AdsterraSocialBar } from './ads';
 
 interface LayoutProps {
@@ -57,6 +58,16 @@ export function Layout({ children }: LayoutProps) {
       ).slice(0, 6)
     : TOOLS.filter((t) => t.popular).slice(0, 5);
 
+  const matchedRecipes = q
+    ? RECIPES.filter(
+        (r) =>
+          r.title.toLowerCase().includes(q) ||
+          r.shortIntro.toLowerCase().includes(q) ||
+          r.cuisine.toLowerCase().includes(q) ||
+          r.keywords.some((k) => k.toLowerCase().includes(q))
+      ).slice(0, 4)
+    : RECIPES.slice(0, 2);
+
   const matchedArticles = q
     ? ARTICLES.filter(
         (a) => a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q)
@@ -95,6 +106,9 @@ export function Layout({ children }: LayoutProps) {
           <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#6B4423] dark:text-amber-200/85">
             <Link to="/tools" className="hover:text-[#EA580C] transition-colors whitespace-nowrap shrink-0">
               All Tools
+            </Link>
+            <Link to="/recipes" className="hover:text-[#EA580C] transition-colors whitespace-nowrap shrink-0">
+              Recipes
             </Link>
             <Link to="/categories" className="hover:text-[#EA580C] transition-colors whitespace-nowrap shrink-0">
               Categories
@@ -143,6 +157,7 @@ export function Layout({ children }: LayoutProps) {
             <nav className="flex flex-col gap-1">
               {[
                 { label: 'Home', to: '/' },
+                { label: 'Smart Recipes', to: '/recipes' },
                 { label: 'All 18 Cooking Tools', to: '/tools' },
                 { label: 'Tool Categories (8)', to: '/categories' },
                 { label: 'Cooking & Food Guides (30)', to: '/articles' },
@@ -179,7 +194,7 @@ export function Layout({ children }: LayoutProps) {
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search 18 cooking tools & 30 guides..."
+                placeholder="Search recipes, 18 cooking tools & 30 guides..."
                 className="flex-1 bg-transparent text-sm text-[#422006] dark:text-amber-50 placeholder:text-stone-400 focus:outline-none"
               />
               <button
@@ -192,6 +207,35 @@ export function Layout({ children }: LayoutProps) {
               </button>
             </form>
             <div className="p-4 max-h-[65vh] overflow-y-auto space-y-4">
+              {matchedRecipes.length > 0 && (
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#16A34A] px-2 mb-2">
+                    {q ? 'Matching Smart Recipes' : 'Featured Smart Recipe'}
+                  </div>
+                  <div className="space-y-1">
+                    {matchedRecipes.map((rec) => (
+                      <Link
+                        key={rec.slug}
+                        to={`/recipes/${rec.slug}/`}
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-amber-50 dark:hover:bg-[#21150D] transition"
+                      >
+                        <img
+                          src={rec.heroImage}
+                          alt={rec.title}
+                          className="w-10 h-10 rounded-xl object-cover shrink-0"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="text-sm font-bold text-[#422006] dark:text-amber-50 truncate">{rec.title}</div>
+                          <div className="text-xs text-[#6B4423] dark:text-amber-200/70 truncate">
+                            {rec.cuisine} · {rec.totalTimeMinutes} min · Scales 1–100
+                          </div>
+                        </div>
+                        <ArrowRight className="w-4 h-4 text-[#EA580C] shrink-0" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-[#EA580C] px-2 mb-2">
                   {q ? 'Matching Tools' : 'Popular Cooking Tools'}
@@ -342,6 +386,11 @@ export function Layout({ children }: LayoutProps) {
                 Information
               </h2>
               <ul className="space-y-2.5 text-sm text-[#6B4423] dark:text-amber-200/80">
+                <li>
+                  <Link to="/recipes" className="hover:text-[#EA580C] transition">
+                    Smart Recipes
+                  </Link>
+                </li>
                 <li>
                   <Link to="/articles" className="hover:text-[#EA580C] transition">
                     Cooking Guides (30)

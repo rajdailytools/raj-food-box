@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /guide-template-preview
 
-Sitemap: https://rajfoodbox.online/sitemap.xml
+Sitemap: https://rajmathbox.info/sitemap.xml
